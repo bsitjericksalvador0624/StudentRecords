@@ -27,3 +27,4 @@ for the Git & GitHub collaboration lab.
 
 ## Screenshot
 ![img.png](img.png)
+![img_1.png](img_1.png)
