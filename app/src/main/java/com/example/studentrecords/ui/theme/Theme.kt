@@ -1,25 +1,48 @@
 package com.example.studentrecords.ui.theme
 
-import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
 
-// Light mode
-val TealPrimary = Color(0xFF00695C)
-val TealOnPrimary = Color(0xFFFFFFFF)
-val TealContainer = Color(0xFFB2DFDB)
-val AmberSecondary = Color(0xFF8D6E00)
-val AmberContainer = Color(0xFFFFE082)
-val LightBackground = Color(0xFFF7FAF9)
-val LightSurface = Color(0xFFFFFFFF)
-val LightOnSurface = Color(0xFF1B2B28)
-val ErrorRed = Color(0xFFB3261E)
+private val DarkColorScheme = darkColorScheme(
+    primary = TealPrimaryDark,
+    onPrimary = TealOnPrimaryDark,
+    primaryContainer = TealContainerDark,
+    secondary = AmberSecondaryDark,
+    secondaryContainer = AmberContainerDark,
+    background = DarkBackground,
+    surface = DarkSurface,
+    onBackground = DarkOnSurface,
+    onSurface = DarkOnSurface,
+    error = ErrorRedDark
+)
 
-// Dark mode
-val TealPrimaryDark = Color(0xFF80CBC4)
-val TealOnPrimaryDark = Color(0xFF00332D)
-val TealContainerDark = Color(0xFF004D40)
-val AmberSecondaryDark = Color(0xFFFFD54F)
-val AmberContainerDark = Color(0xFF5C4600)
-val DarkBackground = Color(0xFF101816)
-val DarkSurface = Color(0xFF18221F)
-val DarkOnSurface = Color(0xFFDCE5E2)
-val ErrorRedDark = Color(0xFFF2B8B5)
+private val LightColorScheme = lightColorScheme(
+    primary = TealPrimary,
+    onPrimary = TealOnPrimary,
+    primaryContainer = TealContainer,
+    secondary = AmberSecondary,
+    secondaryContainer = AmberContainer,
+    background = LightBackground,
+    surface = LightSurface,
+    onBackground = LightOnSurface,
+    onSurface = LightOnSurface,
+    error = ErrorRed
+)
+
+@Composable
+fun StudentRecordsTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -> Unit
+) {
+    // Dynamic color is off so every phone shows the team colour scheme.
+    val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
+
+    MaterialTheme(
+        colorScheme = colorScheme,
+        typography = Typography,
+        content = content
+    )
+}
