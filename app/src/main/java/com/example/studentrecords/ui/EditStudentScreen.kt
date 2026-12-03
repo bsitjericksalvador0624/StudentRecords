@@ -11,6 +11,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -43,6 +44,7 @@ fun EditStudentScreen(
     var course by remember { mutableStateOf("") }
     var yearText by remember { mutableStateOf("") }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+    var showDeleteDialog by remember { mutableStateOf(false) }
 
     // Load the record once and prefill the fields.
     LaunchedEffect(studentId) {
@@ -127,6 +129,30 @@ fun EditStudentScreen(
                     Text("Save")
                 }
             }
+            Button(
+                onClick = { showDeleteDialog = true },
+                enabled = student != null,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError
+                ),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Delete")
+            }
         }
+    }
+
+    val current = student
+    if (showDeleteDialog && current != null) {
+        DeleteConfirmDialog(
+            studentName = current.name,
+            onConfirm = {
+                viewModel.deleteStudent(current)
+                showDeleteDialog = false
+                onDone()
+            },
+            onDismiss = { showDeleteDialog = false }
+        )
     }
 }
