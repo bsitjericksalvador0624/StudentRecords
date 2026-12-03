@@ -18,7 +18,7 @@ for the Git & GitHub collaboration lab.
 1. Install Android Studio (latest stable) and Git.
 2. Clone the repo:
    ```
-   git clone https://github.com/<leader-username>/student-records-android.git
+   https://github.com/bsitjericksalvador0624/StudentRecords.git
    ```
    or use **File > New > Project from Version Control** in Android Studio.
 3. Click **Trust Project** and wait for Gradle sync to finish.
