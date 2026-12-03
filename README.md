@@ -25,6 +25,8 @@ for the Git & GitHub collaboration lab.
 4. Create an emulator (Device Manager) or connect a phone with USB debugging.
 5. Click **Run**. The app loads with 5 sample students.
 
+Team motto: TBD
+
 ## Screenshot
 ![img.png](img.png)
 ![img_1.png](img_1.png)
