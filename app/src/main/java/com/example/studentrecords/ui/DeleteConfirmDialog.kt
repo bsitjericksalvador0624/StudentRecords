@@ -1,4 +1,4 @@
-package com.example.studentrecords
+package com.example.studentrecords.ui
 
 
 import androidx.compose.runtime.Composable
