@@ -5,13 +5,13 @@ for the Git & GitHub collaboration lab.
 
 ## Team
 
-| Member | GitHub | Role |
-|--------|--------|------|
-| Your Name | @username | Team Leader / Repo Maintainer: setup, database, docs |
-| Member 2 | @username | Create: add student screen, validation |
-| Member 3 | @username | Read: student list and search |
-| Member 4 | @username | Update: edit student screen |
-| Member 5 | @username | Delete dialog and app theme |
+| Member                       | GitHub | Role |
+|------------------------------|-|------|
+| Salvador, Jerick S.          | Team Leader / Repo Maintainer: setup, database, docs |
+| Tan, Ameer A.                | Create: add student screen, validation |
+| Parao, Eliseo Jr.            | Read: student list and search |
+| Quintana, Felipe A. Jr.      | Update: edit student screen |
+| Topasi, Justine Jan Isaac T. | Delete dialog and app theme |
 
 ## How to clone and run
 
