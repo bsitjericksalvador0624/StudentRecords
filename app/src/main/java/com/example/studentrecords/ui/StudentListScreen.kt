@@ -1,30 +1,11 @@
 package com.example.studentrecords.ui
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -49,72 +30,57 @@ fun StudentListScreen(
                 Text("+", style = MaterialTheme.typography.headlineMedium)
             }
         }
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .padding(horizontal = 16.dp)
-        ) {
+    ) { padding ->
+        Column(Modifier.padding(padding).padding(16.dp)) {
             OutlinedTextField(
                 value = searchText,
                 onValueChange = { viewModel.searchText.value = it },
                 label = { Text("Search name or course") },
                 singleLine = true,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 8.dp)
+                modifier = Modifier.fillMaxWidth()
             )
+            Spacer(Modifier.height(12.dp))
 
             if (students.isEmpty()) {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("No records yet", style = MaterialTheme.typography.bodyLarge)
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text("No records yet")
                 }
             } else {
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(students, key = { it.id }) { student ->
-                        StudentCard(
-                            student = student,
-                            onClick = { onStudentClick(student.id) },
-                            onDeleteClick = { studentToDelete = student }
-                        )
+                        Card(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { onStudentClick(student.id) }
+                        ) {
+                            Row(
+                                Modifier.padding(16.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(Modifier.weight(1f)) {
+                                    Text(student.name, style = MaterialTheme.typography.titleMedium)
+                                    Text(student.course)
+                                    Text("Year ${student.yearLevel}")
+                                }
+                                TextButton(onClick = { studentToDelete = student }) {
+                                    Text("Delete")
+                                }
+                            }
+                        }
                     }
                 }
             }
         }
     }
 
-    studentToDelete?.let { student ->
+    studentToDelete?.let { s ->
         DeleteConfirmDialog(
-            studentName = student.name,
+            studentName = s.name,
             onConfirm = {
-                viewModel.deleteStudent(student)
+                viewModel.deleteStudent(s)
                 studentToDelete = null
             },
             onDismiss = { studentToDelete = null }
         )
-    }
-}
-
-@Composable
-private fun StudentCard(
-    student: Student,
-    onClick: () -> Unit,
-    onDeleteClick: () -> Unit
-) {
-    Card(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick)) {
-        Row(
-            modifier = Modifier.padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(student.name, style = MaterialTheme.typography.titleMedium)
-                Text(student.course, style = MaterialTheme.typography.bodyMedium)
-                Text("Year ${student.yearLevel}", style = MaterialTheme.typography.bodySmall)
-            }
-            TextButton(onClick = onDeleteClick) {
-                Text("Delete", color = MaterialTheme.colorScheme.error)
-            }
-        }
     }
 }
