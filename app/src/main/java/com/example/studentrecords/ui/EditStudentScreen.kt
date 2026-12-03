@@ -2,6 +2,7 @@ package com.example.studentrecords.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -9,7 +10,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -25,6 +28,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.studentrecords.StudentViewModel
+import com.example.studentrecords.data.Student
+import com.example.studentrecords.util.validateStudent
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -33,13 +38,16 @@ fun EditStudentScreen(
     studentId: Int,
     onDone: () -> Unit
 ) {
+    var student by remember { mutableStateOf<Student?>(null) }
     var name by remember { mutableStateOf("") }
     var course by remember { mutableStateOf("") }
     var yearText by remember { mutableStateOf("") }
+    var errorMessage by remember { mutableStateOf<String?>(null) }
 
     // Load the record once and prefill the fields.
     LaunchedEffect(studentId) {
         viewModel.getStudent(studentId)?.let {
+            student = it
             name = it.name
             course = it.course
             yearText = it.yearLevel.toString()
@@ -80,8 +88,44 @@ fun EditStudentScreen(
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.fillMaxWidth()
             )
-            OutlinedButton(onClick = onDone, modifier = Modifier.fillMaxWidth()) {
-                Text("Cancel")
+            errorMessage?.let { message ->
+                Text(
+                    text = message,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                OutlinedButton(onClick = onDone, modifier = Modifier.weight(1f)) {
+                    Text("Cancel")
+                }
+                Button(
+                    onClick = {
+                        val current = student
+                        val error = validateStudent(name, course, yearText)
+                        if (current == null) {
+                            errorMessage = "Student not loaded yet."
+                        } else if (error == null) {
+                            errorMessage = null
+                            viewModel.updateStudent(
+                                current.copy(
+                                    name = name.trim(),
+                                    course = course.trim(),
+                                    yearLevel = yearText.trim().toInt()
+                                )
+                            )
+                            onDone()
+                        } else {
+                            errorMessage = error
+                        }
+                    },
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("Save")
+                }
             }
         }
     }
