@@ -28,6 +28,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.studentrecords.StudentViewModel
+import com.example.studentrecords.data.Student
 import com.example.studentrecords.ui.theme.StudentRecordsTheme
 import com.example.studentrecords.util.validateStudent
 
@@ -37,7 +38,16 @@ fun AddStudentScreen(
     onDone: () -> Unit
 ) {
     AddStudentForm(
-        onSave = { _, _, _ -> onDone() },
+        onSave = { name, course, yearText ->
+            viewModel.addStudent(
+                Student(
+                    name = name.trim(),
+                    course = course.trim(),
+                    yearLevel = yearText.trim().toInt()
+                )
+            )
+            onDone()
+        },
         onCancel = onDone
     )
 }
