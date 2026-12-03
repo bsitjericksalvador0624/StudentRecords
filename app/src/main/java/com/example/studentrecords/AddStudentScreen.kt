@@ -12,6 +12,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -28,6 +29,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.studentrecords.StudentViewModel
 import com.example.studentrecords.ui.theme.StudentRecordsTheme
+import com.example.studentrecords.util.validateStudent
 
 @Composable
 fun AddStudentScreen(
@@ -49,6 +51,7 @@ private fun AddStudentForm(
     var name by remember { mutableStateOf("") }
     var course by remember { mutableStateOf("") }
     var yearText by remember { mutableStateOf("") }
+    var errorMessage by remember { mutableStateOf<String?>(null) }
 
     Scaffold(
         topBar = {
@@ -86,6 +89,13 @@ private fun AddStudentForm(
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.fillMaxWidth()
             )
+            errorMessage?.let { message ->
+                Text(
+                    text = message,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -97,7 +107,15 @@ private fun AddStudentForm(
                     Text("Cancel")
                 }
                 Button(
-                    onClick = { onSave(name, course, yearText) },
+                    onClick = {
+                        val error = validateStudent(name, course, yearText)
+                        if (error == null) {
+                            errorMessage = null
+                            onSave(name, course, yearText)
+                        } else {
+                            errorMessage = error
+                        }
+                    },
                     modifier = Modifier.weight(1f)
                 ) {
                     Text("Save")
